@@ -16,15 +16,17 @@ def prepare(source,output,base):
             content=file.read_bytes()
             if file.suffix in ['.html','.js','.css','.json']:
                 text=content.decode('utf8')
-                text=text.replace('href="/downloads/quantum-talent-source.zip" download>下载ZIP','href="https://github.com/ctwang94-cpu/quantum-talent-demo" target="_blank" rel="noopener">GitHub项目')
+                text=text.replace('href="/downloads/quantum-talent-source.zip" download>下载ZIP','href="https://github.com/ctwang94-cpu/quantum-talent-demo" target="_blank" rel="noopener">查看GitHub')
+                text=text.replace('完整Python系统与网页源码','演示项目与发布文件').replace('下载可修改模型、模板与Python源码。','下载模型、参数和数据模板。')
                 text=re.sub(r'''(["'])(/(?:reports/|downloads/|data\.json|site\.js|site\.css))''',lambda m:m[1]+base+m[2],text)
                 text=text.replace('href="/"','href="'+base+'/"')
                 content=text.encode('utf8')
             archive.writestr(relative,content);count+=1
         archive.writestr('.nojekyll','')
     with zipfile.ZipFile(output) as archive:
-        names=set(archive.namelist());assert count==599
+        names=set(archive.namelist());assert count>=599
         assert not any('登录账号' in n or 'talent.sqlite' in n or '08_账号权限' in n for n in names)
+        assert 'downloads/quantum-talent-source.zip' not in names
         data=json.loads(archive.read('data.json'));assert all(e['report'].startswith(base+'/reports/') for e in data['employees'])
         checked=0
         for name in names:

@@ -6,7 +6,7 @@
 
 网站演示包括四套共性能力模型、500人合成数据、499份个人报告、82个公司/部门/团队报告、九宫格人数及占比切换、组织梯队、姓名/工号搜索和1—10分试填。
 
-所有人员均为虚构。演示身份仅切换界面；试填只保存在当前浏览器，模拟报告不会随试填改变。完整Python系统的正式登录、服务端授权、集中回收及动态报告保留在[私有源码仓库](https://github.com/ctwang94-cpu/quantum-talent-system)。
+所有人员均为虚构。演示身份仅切换界面；试填只保存在当前浏览器，模拟报告不会随试填改变。GitHub Pages 承载静态演示。完整Python系统的登录授权、集中回收及动态报告在本地运行，完整源码暂不公开。
 
 ## 文件
 
@@ -16,7 +16,7 @@
 
 ## 更新网站
 
-修改完整系统中的CSV或Python绘图代码，重新运行其 `scripts/build_demo.py`，然后：
+修改本地完整系统中的CSV或Python绘图代码，重新运行其 `scripts/build_demo.py`，然后：
 
 ```sh
 python3 prepare_pages.py --source /path/to/dist --output site.zip --base-path /quantum-talent-demo
