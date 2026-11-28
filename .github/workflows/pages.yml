@@ -19,8 +19,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test Python system
+        working-directory: source
+        run: python -m unittest discover -s 系统程序 -v
+      - name: Build reports from CSV
+        working-directory: source
+        run: python scripts/build_demo.py
+      - name: Validate generated demo
+        working-directory: source
+        run: python scripts/validate_demo.py
+      - name: Adapt GitHub Pages paths
+        run: python prepare_pages.py --source source/dist --output deployment.zip --base-path /quantum-talent-demo
       - name: Unpack verified demo
-        run: python3 -m zipfile -e site.zip _site
+        run: python -m zipfile -e deployment.zip _site
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact

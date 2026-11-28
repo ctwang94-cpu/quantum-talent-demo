@@ -1,0 +1,14 @@
+.git
+.openai
+dist
+.build
+__pycache__
+**/__pycache__
+*.pyc
+.env*
+运行数据
+报告导出
+系统配置/08_账号权限.csv
+模拟数据_500人/评分链接.csv
+模拟数据_500人/四类试填入口.csv
+模拟数据_500人/测算摘要.json

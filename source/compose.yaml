@@ -1,0 +1,12 @@
+services:
+  talent:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - ./系统配置:/app/系统配置
+      - ./数据文件:/app/数据文件
+      - ./模拟数据_500人:/app/模拟数据_500人
+      - ./运行数据:/app/运行数据
+      - ./报告导出:/app/报告导出
