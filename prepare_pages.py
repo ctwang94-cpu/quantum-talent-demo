@@ -16,7 +16,7 @@ def prepare(source,output,base):
             content=file.read_bytes()
             if file.suffix in ['.html','.js','.css','.json']:
                 text=content.decode('utf8')
-                text=text.replace('href="/downloads/quantum-talent-source.zip" download>下载ZIP','href="https://github.com/ctwang94-cpu/quantum-talent-system" target="_blank" rel="noopener">GitHub源码（私有）')
+                text=text.replace('href="/downloads/quantum-talent-source.zip" download>下载ZIP','href="https://github.com/ctwang94-cpu/quantum-talent-demo" target="_blank" rel="noopener">GitHub项目')
                 text=re.sub(r'''(["'])(/(?:reports/|downloads/|data\.json|site\.js|site\.css))''',lambda m:m[1]+base+m[2],text)
                 text=text.replace('href="/"','href="'+base+'/"')
                 content=text.encode('utf8')
@@ -34,7 +34,7 @@ def prepare(source,output,base):
                 assert path[len(base)+1:] in names or path==base+'/',(name,path)
                 checked+=1
         assert "fetch('"+base+"/data.json')" in archive.read('site.js').decode()
-    return {'files':count+1,'adaptedLocalLinks':checked,'basePath':base,'sourceArchive':'kept in private repository'}
+    return {'files':count+1,'adaptedLocalLinks':checked,'basePath':base,'projectRepository':'https://github.com/ctwang94-cpu/quantum-talent-demo'}
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--source',required=True);p.add_argument('--output',default='site.zip');p.add_argument('--base-path',default='/quantum-talent-demo');a=p.parse_args()
     print(json.dumps(prepare(a.source,a.output,a.base_path),ensure_ascii=False))
